@@ -1263,7 +1263,40 @@ body{background:linear-gradient(180deg,#10291F 0%,#0F2726 45%,#0C2231 100%) fixe
 <section id="research">
   <div class="wrap">
     <h2 class="h"><span>/</span> research</h2>
-    <div class="rpaper">
+    <div class="rpaper paperx" id="paper" style="margin-top:0">
+      <dl class="rmeta2">
+        <div><dt>Status</dt><dd>Ongoing</dd></div>
+        <div><dt>Author</dt><dd>Solo</dd></div>
+        <div><dt>Area</dt><dd>Evaluation and benchmarking of LLM coding agents</dd></div>
+        <div><dt>Methods</dt><dd>Pre-registered, placebo-controlled experiments, ablations across agent designs, a cross-benchmark analysis of 54,000 tasks from ten datasets, and statistical modelling of evaluation variance</dd></div>
+      </dl>
+      <div class="rmain">
+        <h3>When the Issue Is Missing</h3>
+        <p class="paperx-sub">Turns out ‘Fixes #3417’ is not a specification</p>
+        <p class="rbody">Coding agents built on small open models often hit a plateau that people blame on the model. I showed that on one agent benchmark, much of that plateau comes from the tasks themselves: a third of task statements are just a pull-request title and a link the offline agent can't open. Giving the unchanged agent the linked issue let it solve tasks it had never solved, while another task's issue didn't help.</p>
+        <p class="rq-h">Key results</p>
+        <ol class="rqs rres">
+          <li><span><b>0 → 16 of 27.</b> Tasks four agent designs never solved, once the unchanged agent had a full specification.</span></li>
+          <li><span><b>8 vs 1.</b> Tasks solved with the task's own linked issue against another task's issue, in a pre-registered test.</span></li>
+          <li><span><b>32% vs 0–2.4%.</b> Task statements that just defer to a link, here against ten widely used coding benchmarks.</span></li>
+        </ol>
+
+      </div>
+    </div>
+    <div class="paperx-more">
+      <div class="paperx-actions"><div class="xwrap"><button class="xbtn" data-x="paper" aria-expanded="false" data-more="How I tested it" data-less="Show less"><span>How I tested it</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
+      <div class="xp " data-x="paper" hidden><figure class="paperx-fig"><img src="thumbs/paper-fig3.webp" alt="Grid of the 27 never-solved tasks across eleven runs, showing solves only once the linked issue or hidden tests were added" decoding="async" fetchpriority="low"><figcaption>The 27 tasks four agent designs never solved. Orange: solved once the task's own linked issue was added. Grey: solved with another task's issue (placebo). Purple: solved with the hidden tests as a full specification.</figcaption></figure>
+      <h4 class="paperx-h">How I tested it</h4>
+      <ul class="paperx-list">
+        <li>Built and evaluated a coding agent: Gemma 4 31B (4-bit) on vLLM with Google's Agent Development Kit, on 4 NVIDIA L4 GPUs.</li>
+        <li>Ran 11 evaluation runs, 594 task attempts in all.</li>
+        <li>Pre-registered the analysis plan, publishing its SHA-256 hash before seeing any result, then ran replications, placebo controls and a hidden-tests arm.</li>
+        <li>Wrote a rule that detects these "deferred" statements automatically and applied it to about 54,000 tasks from ten public datasets, including SWE-bench and SWE-Gym.</li>
+        <li>Showed why single scores hid all this: identical runs scored anywhere from 6 to 11 of 58, and reported top scores came out 3 to 5 tasks lower when the same outputs were scored again.</li>
+        <li>Released the data and a notebook that recomputes and checks every reported number.</li>
+      </ul></div>
+    </div>
+    <div class="rpaper" style="margin-top:56px">
       <dl class="rmeta2">
         <div><dt>Status</dt><dd>Ongoing</dd></div>
         <div><dt>Supervisor</dt><dd>Dr. Bharavi Mishra, The LNM Institute of Information Technology</dd></div>
@@ -1300,40 +1333,6 @@ body{background:linear-gradient(180deg,#10291F 0%,#0F2726 45%,#0C2231 100%) fixe
       <li><b>Collocation points:</b> Where the model is asked to satisfy the physics matters. Uniform sampling can spend computation in regions that are already easy to approximate, while residual-based adaptive sampling puts more points where the PDE residual is large or the solution is difficult to capture. How to allocate those points efficiently is an important part of making PINNs work well when data is scarce.</li>
     </ol></div>
     <div class="xwrap"><button class="xbtn" data-x="research" aria-expanded="false" data-more="The open questions I'm following in this field" data-less="Show less"><span>The open questions I'm following in this field</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div>
-    <div class="rpaper paperx" id="paper">
-      <dl class="rmeta2">
-        <div><dt>Status</dt><dd>Submitted, November 2026</dd></div>
-        <div><dt>Author</dt><dd>Solo</dd></div>
-        <div><dt>Venue</dt><dd>Paper Track, Google’s Gemma 4 Developer Agent Competition</dd></div>
-        <div><dt>Area</dt><dd>Evaluation and benchmarking of LLM coding agents</dd></div>
-        <div><dt>Methods</dt><dd>Pre-registered, placebo-controlled experiments, ablations across agent designs, a cross-benchmark analysis of 54,000 tasks from ten datasets, and statistical modelling of evaluation variance</dd></div>
-      </dl>
-      <div class="rmain">
-        <h3>When the Issue Is Missing</h3>
-        <p class="paperx-sub">Turns out ‘Fixes #3417’ is not a specification</p>
-        <p class="rbody">Coding agents built on small open models often hit a plateau that people blame on the model. I showed that in this competition, much of that plateau comes from the tasks themselves: a third of task statements are just a pull-request title and a link the offline agent can't open. Giving the unchanged agent the linked issue let it solve tasks it had never solved, while another task's issue didn't help.</p>
-        <p class="rq-h">Key results</p>
-        <ol class="rqs rres">
-          <li><span><b>0 → 16 of 27.</b> Tasks four agent designs never solved, once the unchanged agent had a full specification.</span></li>
-          <li><span><b>8 vs 1.</b> Tasks solved with the task's own linked issue against another task's issue, in a pre-registered test.</span></li>
-          <li><span><b>32% vs 0–2.4%.</b> Task statements that just defer to a link, here against ten widely used coding benchmarks.</span></li>
-        </ol>
-
-      </div>
-    </div>
-    <div class="paperx-more">
-      <div class="paperx-actions"><a class="btn" href="https://www.kaggle.com/competitions/gemma-4-developer-agent-paper/writeups/when-the-issue-is-missing" target="_blank" rel="noopener">Read the paper ↗</a><div class="xwrap"><button class="xbtn" data-x="paper" aria-expanded="false" data-more="How I tested it" data-less="Show less"><span>How I tested it</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button></div></div>
-      <div class="xp " data-x="paper" hidden><figure class="paperx-fig"><img src="thumbs/paper-fig3.webp" alt="Grid of the 27 never-solved tasks across eleven runs, showing solves only once the linked issue or hidden tests were added" decoding="async" fetchpriority="low"><figcaption>The 27 tasks four agent designs never solved. Orange: solved once the task's own linked issue was added. Grey: solved with another task's issue (placebo). Purple: solved with the hidden tests as a full specification.</figcaption></figure>
-      <h4 class="paperx-h">How I tested it</h4>
-      <ul class="paperx-list">
-        <li>Built and evaluated a coding agent: Gemma 4 31B (4-bit) on vLLM with Google's Agent Development Kit, on 4 NVIDIA L4 GPUs.</li>
-        <li>Ran 11 local evaluation runs (594 task attempts) and made 24 leaderboard submissions.</li>
-        <li>Pre-registered the analysis plan, posting its SHA-256 hash in the forum before seeing any result, then ran replications, placebo controls and a hidden-tests arm.</li>
-        <li>Wrote a rule that detects these "deferred" statements automatically and applied it to about 54,000 tasks from ten public datasets, including SWE-bench and SWE-Gym.</li>
-        <li>Showed why the leaderboard hid all this: identical submissions scored 6 to 11 of 58, and published top scores came out 3 to 5 tasks lower when the same files were scored again.</li>
-        <li>Released the data and a notebook that recomputes and checks every reported number.</li>
-      </ul></div>
-    </div>
     <div class="rfollow">
       <h3>What I'm following</h3>
       <p class="rfollow-sub">Beyond my own projects, these are the areas I read about and keep coming back to.</p>
